@@ -1,7 +1,12 @@
 # memorygit
-Branch, compare, and merge AI agent memories while surfacing contradictory claims and preserving the evidence behind each decision.
 
-**Two individually valid edits can become incompatible without touching the same key.** Agent A discovers a document is restricted. Agent B switches the destination to an external service. Each change makes sense in its own branch. Combining them would route restricted material outside the private service.
+**Can two agents make valid edits that become unsafe when combined?**
+
+One agent marks a document as restricted. Another switches its destination to an external service. They edit different fields, so a check for conflicting keys lets the document leave the private service.
+
+Across **144 simulated pairs of edits**, checking keys alone released 20 invalid combinations. Validating the merged record as well brought that count to **zero**. Both approaches released all 70 valid combinations.
+
+[Inspect case 56](results.json#L60) · [Compare merge policies](#results) · [Read the engineering note](https://github.com/SathishKumarBackiam/did-it-land/blob/main/AGENT-HANDOFFS.md)
 
 ## Reproduce the counterexample
 
@@ -35,7 +40,7 @@ print(result["violations"])
 
 A branch is a new mapping of immutable claims. A deletion is an explicit claim with value `None`. Compatible edits retain the sources supporting the chosen value. Different edits to the same field preserve both alternatives for review. A custom validator can examine the combined record. A conflict or failed check withholds the entire merged state.
 
-## Experiment
+## Results
 
 Each branch has three routing choices (leave unchanged, restrict, export) and four timeout choices (leave unchanged, shorten, lengthen, delete). Crossing the 12 valid branches against each other yields 144 ordered pairs. The reference labels come from the edit intentions. They require review for conflicting timeout edits and incompatible routing choices. Direct conflicts take precedence when both occur.
 
